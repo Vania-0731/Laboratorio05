@@ -1,0 +1,32 @@
+﻿<Window x:Class="Laboratorio05.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Laboratorio05"
+        mc:Ignorable="d"
+        Title="Gestión de Clientes" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Content=" + Agregar Nuevo Cliente" Click="BtnAgregar_Click" 
+                Padding="10,5" HorizontalAlignment="Right" Margin="0,0,0,15"
+                Background="#2196F3" Foreground="White" BorderBrush="{x:Null}"/>
+        <DataGrid x:Name="dgClientes" Grid.Row="1" AutoGenerateColumns="False" 
+          CanUserAddRows="False" IsReadOnly="True" AlternatingRowBackground="#F9F9F9">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding IdCliente}" Width="*"/>
+                <DataGridTextColumn Header="Compañía" Binding="{Binding NombreCompañia}" Width="*"/>
+                <DataGridTextColumn Header="Contacto" Binding="{Binding NombreContacto}" Width="*"/>
+                <DataGridTextColumn Header="Cargo" Binding="{Binding CargoContacto}" Width="*"/>
+                <DataGridTextColumn Header="Dirección" Binding="{Binding Direccion}" Width="*"/>
+                <DataGridTextColumn Header="Ciudad" Binding="{Binding Ciudad}" Width="*"/>
+                <DataGridTextColumn Header="País" Binding="{Binding Pais}" Width="*"/>
+                <DataGridTextColumn Header="Teléfono" Binding="{Binding Telefono}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
